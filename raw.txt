@@ -1,0 +1,61 @@
+Arquitetura Hexagonal
+Acopla Ports e Adapters, que é usado para isolar a lógica de negócia da aplicação de serviços externos.
+As ports são conhecidas como interfaces e os adapters são as implementações dessa interface.
+=> A port serve como pontos de entrada e saída da lógica da aplicação.
+=> Os adapters implementa essas ports de forma que intregue com vários sistemas externo.
+=> Isso marca a testabilidade e flexibilidade pois desacoplando a lógica das dependências externas, faz a aplicação se tornar
+mais fácil de testar, de dar manuntenção sem precisar de terceiros.
+
+1. adapters
+Responsáveis por adaptar o mundo externo para conversar com a aplicação.
+Aqui ficam implementações técnicas (Spring, REST, mensageria, banco, etc).
+
+1.1) adapters.in
+Adapters de entrada (quem chama a aplicação).
+
+-> controller
+Controllers REST (ex: Spring @RestController).
+Recebem requisições HTTP, validam dados e chamam os ports de entrada.
+
+-> consumer
+Consumidores de mensagens (Kafka, RabbitMQ, etc).
+Recebem eventos/mensagens externas e chamam os use cases.
+
+1.2) adapters.out
+Adapters de saída (quem a aplicação chama).
+
+-> client
+Clientes HTTP / Feign / WebClient.
+Usados para chamar APIs externas.
+
+-> repository
+Implementações de persistência (JPA, JDBC, Mongo, etc).
+Implementam os ports de saída definidos no core.
+
+2.1) application.core
+Onde fica o coração do sistema (regra de negócio pura).
+
+-> domain
+Entidades de domínio e objetos de valor.
+Contêm regras de negócio e não dependem de framework nenhum.
+
+-> usecase
+Casos de uso da aplicação.
+Orquestram o fluxo: recebem dados, aplicam regras e usam ports.
+
+2.2) application.ports
+Definição dos contratos (interfaces).
+
+-> ports.in
+Interfaces de entrada (UseCase interfaces).
+Dizem o que a aplicação pode fazer.
+São chamadas pelos controllers e consumers.
+
+-> ports.out
+Interfaces de saída.
+Dizem o que a aplicação precisa do mundo externo
+(ex: salvar no banco, chamar API).
+
+3. config
+Configurações da aplicação (Spring Config, Beans, Mappers, etc).
+Aqui ficam classes de configuração que ligam adapters aos ports.
