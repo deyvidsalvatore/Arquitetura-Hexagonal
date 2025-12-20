@@ -29,5 +29,6 @@ public class InsertCustomerUseCase implements InsertCustomerInputPort {
         var address = findAddressByZipCodeOutputPort.find(zipCode);
         customer.setAddress(address);
         sendCpfForValidationOutputPort.send(customer.getCpf());
+        insertCustomerOutputPort.insert(customer);
     }
 }
