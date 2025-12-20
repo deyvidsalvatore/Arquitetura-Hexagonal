@@ -1,0 +1,22 @@
+package com.deyvidsalvatore.hexagonal.adapters.out;
+
+import com.deyvidsalvatore.hexagonal.adapters.out.repository.CustomerRepository;
+import com.deyvidsalvatore.hexagonal.adapters.out.repository.mapper.CustomerEntityMapper;
+import com.deyvidsalvatore.hexagonal.application.core.domain.Customer;
+import com.deyvidsalvatore.hexagonal.application.ports.out.UpdateCustomerOutputPort;
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class UpdateCustomerAdapter implements UpdateCustomerOutputPort {
+
+    @Autowired
+    private CustomerRepository customerRepository;
+
+    @Autowired
+    private CustomerEntityMapper customerEntityMapper;
+
+    @Override
+    public void update(Customer customer) {
+        var customerEntity = customerEntityMapper.toCustomerEntity(customer);
+        customerRepository.save(customerEntity);
+    }
+}
